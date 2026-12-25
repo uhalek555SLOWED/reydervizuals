@@ -52,7 +52,8 @@ const closeModal = () => {
 
 loginOpen?.addEventListener("click", () => {
   openModal();
-  setMode("login");
+  if (auth.currentUser) renderUser(auth.currentUser);
+  else setMode("login");
 });
 document.getElementById("loginClose")?.addEventListener("click", closeModal);
 modal?.addEventListener("click", event => {
