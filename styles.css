@@ -23,13 +23,8 @@ body.modal-open{overflow:hidden}.auth-modal{text-align:left;max-height:min(90vh,
 .account-section .auth-form{gap:10px}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#c2c8d8;font-size:10px}
 .setting-row select{max-width:145px;background:#151a2b;color:#fff;border:1px solid #ffffff25;border-radius:8px;padding:8px;font:inherit}
-.setting-range{display:grid;grid-template-columns:1fr auto}
-.setting-range input{grid-column:1/-1;width:100%;accent-color:#8b7bff}
-.setting-row b{color:#a99cff}
 .settings-hint{margin:10px 0 0!important;font-size:9px!important;color:#7e879e!important}
 .logout-button{margin-top:2px}
-html{font-size:calc(16px * var(--rv-text-scale,1))}
-body{zoom:var(--rv-text-scale,1)}
 html[data-theme="light"]{--bg:#f4f6fc;--panel:#fff;--panel2:#edf0f8;--text:#202438;--muted:#626b82;--line:rgba(30,40,70,.14)}
 html[data-theme="light"] body{background:var(--bg);color:var(--text)}
 html[data-theme="light"] .topbar{background:rgba(248,249,255,.9)}
