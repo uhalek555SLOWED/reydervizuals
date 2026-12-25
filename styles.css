@@ -13,3 +13,33 @@ body.modal-open{overflow:hidden}.auth-modal{text-align:left;max-height:min(90vh,
 /* Header account actions */
 .auth-register-link{white-space:nowrap}
 @media(max-width:680px){.login-link{display:inline-flex;align-items:center;padding:9px 2px}.auth-register-link{display:inline-flex;align-items:center;padding:0 10px!important;font-size:9px!important}}
+
+
+/* Account dashboard and personal appearance settings */
+.account-dashboard[hidden]{display:none}
+.account-dashboard{display:grid;gap:15px}
+.account-section{padding:15px;border:1px solid var(--line);border-radius:13px;background:#0d1220}
+.account-section h3{margin:0 0 13px;font-size:12px}
+.account-section .auth-form{gap:10px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#c2c8d8;font-size:10px}
+.setting-row select{max-width:145px;background:#151a2b;color:#fff;border:1px solid #ffffff25;border-radius:8px;padding:8px;font:inherit}
+.setting-range{display:grid;grid-template-columns:1fr auto}
+.setting-range input{grid-column:1/-1;width:100%;accent-color:#8b7bff}
+.setting-row b{color:#a99cff}
+.settings-hint{margin:10px 0 0!important;font-size:9px!important;color:#7e879e!important}
+.logout-button{margin-top:2px}
+html{font-size:calc(16px * var(--rv-text-scale,1))}
+body{font-size:calc(14px * var(--rv-text-scale,1))}
+html[data-theme="light"]{--bg:#f4f6fc;--panel:#fff;--panel2:#edf0f8;--text:#202438;--muted:#626b82;--line:rgba(30,40,70,.14)}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .topbar{background:rgba(248,249,255,.9)}
+html[data-theme="light"] .nav,html[data-theme="light"] .login-link{color:#454d65}
+html[data-theme="light"] .feature-card,html[data-theme="light"] .version-card,html[data-theme="light"] .price-card,html[data-theme="light"] .mock-window{background:#fff;color:#202438;border-color:#dfe3ef}
+html[data-theme="light"] .footer{background:#e9edf7}
+html[data-theme="light"] .modal{background:#fff;color:#202438}
+html[data-theme="light"] .auth-profile,html[data-theme="light"] .account-section,html[data-theme="light"] .auth-tabs{background:#f0f2f9}
+html[data-theme="light"] .auth-form label,html[data-theme="light"] .setting-row{color:#343b52}
+html[data-theme="light"] .auth-form input,html[data-theme="light"] .setting-row select{background:#fff;color:#202438;border-color:#d5dbea}
+html[data-theme="light"] .auth-tab{color:#59627a}
+html[data-theme="light"] .auth-tab.active{background:#e0ddff;color:#34305b}
+@media(max-width:680px){.login-link{display:inline-flex;align-items:center;padding:9px 2px}}
