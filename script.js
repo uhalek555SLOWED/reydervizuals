@@ -5,7 +5,10 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  updateProfile
+  updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  updatePassword
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 // Firebase configuration for ReyderVizuals.
@@ -252,26 +255,63 @@ document.getElementById("profileEditForm")?.addEventListener("submit", async eve
 
 // Appearance preferences are saved locally in this browser.
 const themeSetting = document.getElementById("themeSetting");
-const fontSizeSetting = document.getElementById("fontSizeSetting");
-const fontSizeValue = document.getElementById("fontSizeValue");
 function applyAppearance() {
   const theme = localStorage.getItem("rv-theme") || "dark";
-  const scale = Number(localStorage.getItem("rv-font-scale") || 100);
   const resolvedTheme = theme === "system"
     ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
     : theme;
   document.documentElement.dataset.theme = resolvedTheme;
-  document.documentElement.style.setProperty("--rv-text-scale", String(scale / 100));
   if (themeSetting) themeSetting.value = theme;
-  if (fontSizeSetting) fontSizeSetting.value = String(scale);
-  if (fontSizeValue) fontSizeValue.textContent = scale + "%";
 }
 themeSetting?.addEventListener("change", () => {
   localStorage.setItem("rv-theme", themeSetting.value);
   applyAppearance();
 });
-fontSizeSetting?.addEventListener("input", () => {
-  localStorage.setItem("rv-font-scale", fontSizeSetting.value);
-  applyAppearance();
-});
 applyAppearance();
+
+
+// Change password after verifying the current password with Firebase.
+document.getElementById("passwordChangeForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const formElement = event.currentTarget;
+  const form = new FormData(formElement);
+  const oldPassword = String(form.get("oldPassword") || "");
+  const newPassword = String(form.get("newPassword") || "");
+  const confirmNewPassword = String(form.get("confirmNewPassword") || "");
+  if (newPassword.length < 10 || newPassword.length > 128) {
+    showMessage("Новый пароль должен содержать от 10 до 128 символов.");
+    return;
+  }
+  if (newPassword !== confirmNewPassword) {
+    showMessage("Новые пароли не совпадают.");
+    return;
+  }
+  if (newPassword === oldPassword) {
+    showMessage("Новый пароль должен отличаться от старого.");
+    return;
+  }
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    showMessage("Сначала войди в аккаунт.");
+    return;
+  }
+  const button = formElement.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  try {
+    const credential = EmailAuthProvider.credential(user.email, oldPassword);
+    await reauthenticateWithCredential(user, credential);
+    await updatePassword(user, newPassword);
+    formElement.reset();
+    showMessage("Пароль успешно изменён.", "success");
+  } catch (error) {
+    if (error?.code === "auth/wrong-password" || error?.code === "auth/invalid-credential") {
+      showMessage("Старый пароль указан неверно.");
+    } else if (error?.code === "auth/requires-recent-login") {
+      showMessage("Сеанс устарел. Выйди и войди снова, затем повтори попытку.");
+    } else {
+      showMessage(readableAuthError(error));
+    }
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
