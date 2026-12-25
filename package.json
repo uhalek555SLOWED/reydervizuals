@@ -1,8 +1,12 @@
 {
   "name": "reydervizuals-website",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "ReyderVizuals website with local account registration and login",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "description": "ReyderVizuals website",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
 }
