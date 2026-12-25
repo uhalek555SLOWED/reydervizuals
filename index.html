@@ -200,8 +200,16 @@
         <section class="account-section">
           <h3>Внешний вид сайта</h3>
           <label class="setting-row"><span>Тема оформления</span><select id="themeSetting"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select></label>
-          <label class="setting-row setting-range"><span>Размер текста <b id="fontSizeValue">100%</b></span><input id="fontSizeSetting" type="range" min="90" max="120" step="5" value="100"></label>
           <p class="settings-hint">Настройки сохраняются в этом браузере автоматически.</p>
+        </section>
+        <section class="account-section">
+          <h3>Смена пароля</h3>
+          <form id="passwordChangeForm" class="auth-form">
+            <label>Старый пароль<input name="oldPassword" type="password" autocomplete="current-password" placeholder="Введи старый пароль" required></label>
+            <label>Новый пароль<input name="newPassword" type="password" autocomplete="new-password" placeholder="Минимум 10 символов" minlength="10" maxlength="128" required></label>
+            <label>Подтверди новый пароль<input name="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Повтори новый пароль" minlength="10" maxlength="128" required></label>
+            <button class="button button-primary full-button" type="submit">Изменить пароль</button>
+          </form>
         </section>
         <button class="button button-ghost full-button logout-button" id="logoutButton" type="button">Выйти из аккаунта</button>
       </div>
