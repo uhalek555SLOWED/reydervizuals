@@ -188,7 +188,23 @@
         <button class="button button-primary full-button" type="submit">Создать аккаунт <span>↗</span></button>
       </form>
       <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
-      <div class="auth-profile" id="authProfile" hidden><div class="profile-avatar">RV</div><div><b id="profileNickname"></b><small id="profileEmail"></small></div><button class="button button-ghost" id="logoutButton" type="button">Выйти</button></div>
+      <div class="account-dashboard" id="accountDashboard" hidden>
+        <div class="auth-profile"><div class="profile-avatar">RV</div><div><b id="profileNickname"></b><small id="profileEmail"></small></div></div>
+        <section class="account-section">
+          <h3>Мой профиль</h3>
+          <form id="profileEditForm" class="auth-form">
+            <label>Новый никнейм<input id="nicknameEdit" name="nickname" type="text" minlength="3" maxlength="20" required></label>
+            <button class="button button-ghost full-button" type="submit">Сохранить никнейм</button>
+          </form>
+        </section>
+        <section class="account-section">
+          <h3>Внешний вид сайта</h3>
+          <label class="setting-row"><span>Тема оформления</span><select id="themeSetting"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select></label>
+          <label class="setting-row setting-range"><span>Размер текста <b id="fontSizeValue">100%</b></span><input id="fontSizeSetting" type="range" min="90" max="120" step="5" value="100"></label>
+          <p class="settings-hint">Настройки сохраняются в этом браузере автоматически.</p>
+        </section>
+        <button class="button button-ghost full-button logout-button" id="logoutButton" type="button">Выйти из аккаунта</button>
+      </div>
       <small class="auth-footnote">Авторизация защищена Firebase Authentication. Никнейм и email отображаются в личном кабинете.</small>
     </section>
   </div>
