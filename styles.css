@@ -29,7 +29,7 @@ body.modal-open{overflow:hidden}.auth-modal{text-align:left;max-height:min(90vh,
 .settings-hint{margin:10px 0 0!important;font-size:9px!important;color:#7e879e!important}
 .logout-button{margin-top:2px}
 html{font-size:calc(16px * var(--rv-text-scale,1))}
-body{font-size:calc(14px * var(--rv-text-scale,1))}
+body{zoom:var(--rv-text-scale,1)}
 html[data-theme="light"]{--bg:#f4f6fc;--panel:#fff;--panel2:#edf0f8;--text:#202438;--muted:#626b82;--line:rgba(30,40,70,.14)}
 html[data-theme="light"] body{background:var(--bg);color:var(--text)}
 html[data-theme="light"] .topbar{background:rgba(248,249,255,.9)}
