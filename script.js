@@ -36,6 +36,7 @@ const authTitle = document.getElementById("authTitle");
 const authSubtitle = document.getElementById("authSubtitle");
 const authMessage = document.getElementById("authMessage");
 const authProfile = document.getElementById("authProfile");
+const accountDashboard = document.getElementById("accountDashboard");
 const loginOpen = document.getElementById("loginOpen");
 
 const openModal = () => {
@@ -52,10 +53,6 @@ const closeModal = () => {
 loginOpen?.addEventListener("click", () => {
   openModal();
   setMode("login");
-});
-document.getElementById("registerOpen")?.addEventListener("click", () => {
-  openModal();
-  setMode("register");
 });
 document.getElementById("loginClose")?.addEventListener("click", closeModal);
 modal?.addEventListener("click", event => {
@@ -120,10 +117,14 @@ function renderUser(user) {
     const profileEmail = document.getElementById("profileEmail");
     if (profileNickname) profileNickname.textContent = nickname;
     if (profileEmail) profileEmail.textContent = user.email || "";
-    if (authProfile) authProfile.hidden = false;
-    if (loginOpen) loginOpen.textContent = nickname;
+    if (authProfile) authProfile.hidden = true;
+    if (accountDashboard) accountDashboard.hidden = false;
+    const nicknameEdit = document.getElementById("nicknameEdit");
+    if (nicknameEdit && document.activeElement !== nicknameEdit) nicknameEdit.value = nickname;
+    if (loginOpen) loginOpen.textContent = "Мой аккаунт";
   } else {
     if (authProfile) authProfile.hidden = true;
+    if (accountDashboard) accountDashboard.hidden = true;
     if (loginTab) loginTab.hidden = false;
     if (registerTab) registerTab.hidden = false;
     if (loginOpen) loginOpen.textContent = "Войти";
@@ -228,3 +229,48 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     observer.observe(el);
   });
 }
+
+
+// Account profile editing.
+document.getElementById("profileEditForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+  const nickname = String(new FormData(event.currentTarget).get("nickname") || "").trim();
+  if (nickname.length < 3 || nickname.length > 20) {
+    showMessage("Никнейм должен содержать от 3 до 20 символов.");
+    return;
+  }
+  try {
+    if (!auth.currentUser) throw new Error("no-user");
+    await updateProfile(auth.currentUser, { displayName: nickname });
+    renderUser(auth.currentUser);
+    showMessage("Никнейм успешно обновлён.", "success");
+  } catch (error) {
+    showMessage("Не удалось обновить никнейм. Попробуй войти снова.");
+  }
+});
+
+// Appearance preferences are saved locally in this browser.
+const themeSetting = document.getElementById("themeSetting");
+const fontSizeSetting = document.getElementById("fontSizeSetting");
+const fontSizeValue = document.getElementById("fontSizeValue");
+function applyAppearance() {
+  const theme = localStorage.getItem("rv-theme") || "dark";
+  const scale = Number(localStorage.getItem("rv-font-scale") || 100);
+  const resolvedTheme = theme === "system"
+    ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : theme;
+  document.documentElement.dataset.theme = resolvedTheme;
+  document.documentElement.style.setProperty("--rv-text-scale", String(scale / 100));
+  if (themeSetting) themeSetting.value = theme;
+  if (fontSizeSetting) fontSizeSetting.value = String(scale);
+  if (fontSizeValue) fontSizeValue.textContent = scale + "%";
+}
+themeSetting?.addEventListener("change", () => {
+  localStorage.setItem("rv-theme", themeSetting.value);
+  applyAppearance();
+});
+fontSizeSetting?.addEventListener("input", () => {
+  localStorage.setItem("rv-font-scale", fontSizeSetting.value);
+  applyAppearance();
+});
+applyAppearance();
