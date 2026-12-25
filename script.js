@@ -49,7 +49,14 @@ const closeModal = () => {
   document.body.classList.remove("modal-open");
 };
 
-loginOpen?.addEventListener("click", openModal);
+loginOpen?.addEventListener("click", () => {
+  openModal();
+  setMode("login");
+});
+document.getElementById("registerOpen")?.addEventListener("click", () => {
+  openModal();
+  setMode("register");
+});
 document.getElementById("loginClose")?.addEventListener("click", closeModal);
 modal?.addEventListener("click", event => {
   if (event.target === modal) closeModal();
